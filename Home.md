@@ -1,0 +1,1 @@
+Here you'll find documentation of features, components and configuration. The structure will try to reflect the folder structure of the repo.
