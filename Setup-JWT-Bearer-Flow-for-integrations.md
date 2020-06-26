@@ -1,5 +1,16 @@
 1. Create X509 Certificate
     - `openssl req -new -newkey rsa:1024 -days 1825 -nodes -x509 -keyout privateKey.key -out cert.crt`
 2. Create Connected App
-    - Callback URL: localhost:1717
-    
+    - Enable OAuth Settings
+        - true
+    - Callback URL
+        - `localhost:1717`
+    - Use digital signatures
+        - Upload cert.crt
+    - Selected OAuth Scopes
+        - `Access and manage your data (api)`
+        - `Perform requests on your behalf at any time (refresh_token, offline_access)`
+    - Require Secret for Web Server Flow
+        - true
+3. Upload cert to JKS keystore on the server that will perform the callout
+4. Generate a JWT on the server that will perform the callout and sign it with the private key (`privatekey.key`)
