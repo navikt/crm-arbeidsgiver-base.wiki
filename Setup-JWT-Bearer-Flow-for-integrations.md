@@ -13,7 +13,7 @@
     - Require Secret for Web Server Flow
         - true
 3. Create a JKS Keystore
-    - ```#!bash
+```#!bash
 cat cert.pem key.pem > combinedKey.pem		
 openssl pkcs12 -export -out eneCert.pkcs12 -in combinedKey.pem		
 keytool -genkey -keyalg RSA -alias endeca -keystore truststore.ks		
