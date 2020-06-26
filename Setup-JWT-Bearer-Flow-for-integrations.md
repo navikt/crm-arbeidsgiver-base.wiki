@@ -1,6 +1,5 @@
 1. Create X509 Certificate
-```
-#!bash
+``` #!bash
 openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365
 cat cert.pem key.pem > combinedKey.pem
 
