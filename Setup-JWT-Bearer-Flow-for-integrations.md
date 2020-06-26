@@ -24,5 +24,4 @@ keytool -delete -alias endeca -keystore keystore.ks
 keytool -v -importkeystore -srckeystore eneCert.pkcs12 -srcstoretype PKCS12 -destkeystore keystore.ks -deststoretype JKS		
 mv keystore.ks keystore.jks
 ```
-3. Upload cert to JKS keystore on the server that will perform the callout
-4. Generate a JWT on the server that will perform the callout and sign it with the private key (`privatekey.key`)
+4. Write code that creates the JWT ([Java Example](https://help.salesforce.com/articleView?id=remoteaccess_oauth_jwt_flow.htm)) and sign it using the private key (`privatekey.key`)
