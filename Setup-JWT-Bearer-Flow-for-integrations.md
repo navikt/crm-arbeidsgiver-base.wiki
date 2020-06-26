@@ -10,6 +10,7 @@ keytool -import -v -trustcacerts -alias endeca-ca -file cert.pem -keystore trust
 keytool -genkey -keyalg RSA -alias endeca -keystore keystore.ks
 keytool -delete -alias endeca -keystore keystore.ks
 keytool -v -importkeystore -srckeystore eneCert.pkcs12 -srcstoretype PKCS12 -destkeystore keystore.ks -deststoretype JKS
+mv keystore.ks keystore.jks
 ```
 
 Keystore.ks is the final keystore needed for Salesforce. You may need to rename the file extension to .jks before uploading to Salesforce.
