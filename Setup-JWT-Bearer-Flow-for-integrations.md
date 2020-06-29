@@ -18,9 +18,7 @@ cat cert.crt privateKey.key > combinedKey.pem
 openssl pkcs12 -export -out eneCert.pkcs12 -in combinedKey.pem		
 keytool -genkey -keyalg RSA -alias endeca -keystore truststore.ks		
 keytool -delete -alias endeca -keystore truststore.ks		
-keytool -import -v -trustcacerts -alias endeca-ca -file cert.crt -keystore truststore.ks		
-keytool -genkey -keyalg RSA -alias endeca -keystore keystore.ks		
-keytool -delete -alias endeca -keystore keystore.ks		
+keytool -import -v -trustcacerts -alias endeca-ca -file cert.crt -keystore truststore.ks			
 keytool -v -importkeystore -srckeystore eneCert.pkcs12 -srcstoretype PKCS12 -destkeystore keystore.ks -deststoretype JKS		
 mv keystore.ks keystore.jks
 ```
